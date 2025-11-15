@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: challenge-api
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/challenge_db}
+    username: ${SPRING_DATASOURCE_USERNAME:user}
+    password: ${SPRING_DATASOURCE_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+    name: challenge_db
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  cache:
+    type: caffeine
+    cache-names: percentage
+    caffeine:
+      spec: maximumSize=100,expireAfterWrite=30m
+
+
+  task:
+    execution:
+      pool:
+        core-size: 4
+        max-size: 8
+        queue-capacity: 100
+      thread-name-prefix: async-
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+    com.spring.challenge: DEBUG
+
+external:
+  percentage:
+    fixed-value: 10.0
+    failure-rate: 0.3
