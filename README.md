@@ -28,8 +28,8 @@ Controller → Service → Repository → DTO → Mapper → Config → Exceptio
 
 ## Instalación
 ```
-git clone https://github.com/usuario/challenge-api.git
-cd challenge-api
+git clone https://github.com/lgonzalescc/percentage-rate-api.git
+cd challenge
 ```
 
 ## Compilar JAR
@@ -57,13 +57,7 @@ Servicios:
 
 ## Endpoints
 
-### 1. Cálculo
-GET /api/v1/calculate?num1=10&num2=20
-
-### 2. Historial paginado  
-GET /api/v1/history?page=0&size=20
-
-### 🔹 Calcular suma con porcentaje dinámico
+### 1.- Calcular suma con porcentaje dinámico
 **GET** `/api/v1/calculate`
 
 #### Request with Parameters
@@ -79,7 +73,8 @@ http://localhost:8080/api/v1/calculate?num1=10&num2=20
 }
 ```
 
-### 🔹 Mostrar historial paginado
+
+### 2. Mostrar istorial paginado
 **GET** `/api/v1/history`
 
 #### Response 200 - OK
