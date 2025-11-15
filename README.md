@@ -74,7 +74,7 @@ http://localhost:8080/api/v1/calculate?num1=10&num2=20
 ```
 
 
-### 2. Mostrar istorial paginado
+### 2. Mostrar Historial paginado
 **GET** `/api/v1/history`
 
 #### Response 200 - OK
